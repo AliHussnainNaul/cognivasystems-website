@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Lead Response & Booking System for PI Firms</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #131628;
+      --purple:  #6F00FF;
+      --purple2: #8B2FFF;
+      --bg:      #FAFAFA;
+      --white:   #ffffff;
+      --text:    #1a1a2e;
+      --muted:   #6b7280;
+      --light:   #f2f2f2;
+      --border:  #e5e7eb;
+      --red:     #e03434;
+      --font:    'Poppins', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-weight: 400;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--navy);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-size: .9rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: .02em;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .82rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.75);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      font-size: .8rem;
+      font-weight: 600;
+      color: #fff !important;
+      background: var(--purple);
+      padding: .55rem 1.4rem;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+    .nav-cta:hover { background: var(--purple2); transform: translateY(-1px); }
+
+    /* ── SECTIONS ── */
+    section { padding: 100px 2rem; }
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .container--wide {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .text-center { text-align: center; }
+
+    /* ── HERO ── */
+    #hero {
+      background: var(--navy);
+      padding-top: 120px;
+      padding-bottom: 100px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--purple);
+      background: rgba(111,0,255,.12);
+      border: 1px solid rgba(111,0,255,.3);
+      padding: .4rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp .5s .1s forwards;
+    }
+    .hero-h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp .6s .2s forwards;
+    }
+    .hero-h1 .highlight {
+      color: var(--purple);
+      position: relative;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: rgba(255,255,255,.65);
+      max-width: 580px;
+      margin: 0 auto 2.5rem;
+      opacity: 0;
+      animation: fadeUp .6s .3s forwards;
+    }
+    .hero-sub strong {
+      color: rgba(255,255,255,.9);
+      font-weight: 600;
+    }
+    .hero-btn-wrap {
+      display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp .5s .45s forwards;
+    }
+    .btn {
+      display: inline-block;
+      font-family: var(--font);
+      font-size: .85rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 10px;
+      padding: .85rem 2rem;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .2s, background .2s;
+    }
+    .btn-purple {
+      background: var(--purple);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(111,0,255,.3);
+    }
+    .btn-purple:hover {
+      background: var(--purple2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(111,0,255,.4);
+    }
+    .btn-outline {
+      background: transparent;
+      color: rgba(255,255,255,.8);
+      border: 1px solid rgba(255,255,255,.2);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,.06);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* hero stats */
+    .hero-stats {
+      display: flex; justify-content: center; gap: 0;
+      margin-top: 5rem;
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 3rem;
+      opacity: 0;
+      animation: fadeUp .5s .6s forwards;
+    }
+    .hstat {
+      flex: 1;
+      text-align: center;
+      padding: 0 2rem;
+      border-right: 1px solid rgba(255,255,255,.08);
+    }
+    .hstat:last-child { border-right: none; }
+    .hstat-num {
+      display: block;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--purple);
+      line-height: 1;
+      margin-bottom: .4rem;
+    }
+    .hstat-label {
+      font-size: .72rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.45);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    /* ── SECTION TYPOGRAPHY ── */
+    .eyebrow {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 1rem;
+    }
+    .section-h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--navy);
+      margin-bottom: 1.2rem;
+    }
+    .section-lead {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 580px;
+    }
+    .section-lead.center { margin: 0 auto; }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* ── FEELING ── */
+    #feeling {
+      background: var(--white);
+    }
+    .feeling-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3rem;
+      margin-top: 2.5rem;
+    }
+    .feeling-quote {
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+    }
+    .feeling-quote span { color: var(--purple); }
+    .feeling-detail {
+      font-size: .95rem;
+      color: var(--muted);
+      margin-bottom: .5rem;
+    }
+    .feeling-detail:last-child {
+      font-weight: 600;
+      color: var(--navy);
+      margin-top: 1rem;
+      font-style: italic;
+    }
+
+    /* ── PROBLEM ── */
+    #problem {
+      background: var(--bg);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin: 3rem 0 2rem;
+    }
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .stat-card:hover {
+      box-shadow: 0 8px 28px rgba(0,0,0,.07);
+      transform: translateY(-2px);
+    }
+    .stat-big {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--red);
+      line-height: 1;
+      margin-bottom: .6rem;
+    }
+    .stat-text {
+      font-size: .88rem;
+      color: var(--text);
+      margin-bottom: .35rem;
+      line-height: 1.5;
+    }
+    .stat-src {
+      font-size: .72rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .alert-box {
+      background: #fff5f5;
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+    }
+    .alert-box p {
+      font-size: .95rem;
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .alert-box strong { color: var(--red); }
+
+    /* ── HOW IT WORKS ── */
+    #how {
+      background: var(--white);
+    }
+    .steps-list {
+      margin-top: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .step-card {
+      display: flex; gap: 1.5rem; align-items: flex-start;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem 2rem;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .step-card:hover {
+      border-color: rgba(111,0,255,.25);
+      box-shadow: 0 4px 20px rgba(111,0,255,.06);
+    }
+    .step-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: rgba(111,0,255,.1);
+      color: var(--purple);
+      font-size: .85rem;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-content {}
+    .step-title {
+      font-size: .97rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: .3rem;
+    }
+    .step-body {
+      font-size: .87rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .solution-footer {
+      margin-top: 2.5rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      font-size: .95rem;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── WHY ME ── */
+    #why {
+      background: var(--navy);
+      text-align: center;
+    }
+    #why .section-h2 { color: #fff; }
+    #why .section-lead { color: rgba(255,255,255,.6); }
+    .why-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+    .why-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 14px;
+      padding: 2rem;
+      text-align: left;
+      transition: background .2s;
+    }
+    .why-card:hover { background: rgba(255,255,255,.08); }
+    .why-icon {
+      width: 44px; height: 44px;
+      background: rgba(111,0,255,.2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+    .why-card-title {
+      font-size: .95rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: .5rem;
+    }
+    .why-card-body {
+      font-size: .83rem;
+      color: rgba(255,255,255,.5);
+      line-height: 1.6;
+    }
+
+    /* ── OFFER / PRICING ── */
+    #offer {
+      background: var(--bg);
+    }
+    .pricing-wrap {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 2.5rem;
+      margin-top: 3rem;
+      align-items: start;
+    }
+    .features-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      margin-top: 1rem;
+    }
+    .features-list li {
+      display: flex; gap: .9rem; align-items: flex-start;
+      font-size: .92rem;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .check {
+      width: 20px; height: 20px;
+      background: rgba(111,0,255,.1);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: .1em;
+      color: var(--purple);
+      font-size: .7rem;
+      font-weight: 800;
+    }
+
+    .price-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.5rem;
+      box-shadow: 0 8px 40px rgba(0,0,0,.07);
+      position: sticky;
+      top: 88px;
+      overflow: hidden;
+    }
+    .price-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--purple);
+    }
+    .price-tag-label {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 1rem;
+    }
+    .price-amount {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .price-recur {
+      font-size: .85rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      margin-top: .3rem;
+    }
+    .price-hr { height: 1px; background: var(--border); margin: 1.5rem 0; }
+    .bonus-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .85rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .85rem;
+    }
+    .bonus-row:last-of-type { border-bottom: none; }
+    .bonus-name { font-weight: 500; color: var(--text); }
+    .bonus-free {
+      font-size: .72rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--purple);
+      padding: .2rem .6rem;
+      border-radius: 6px;
+    }
+    .total-row {
+      background: rgba(111,0,255,.06);
+      border: 1px solid rgba(111,0,255,.15);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 1.2rem 0 1.5rem;
+    }
+    .total-row-label { font-size: .78rem; color: var(--muted); font-weight: 500; }
+    .total-row-val { font-size: 1.1rem; font-weight: 800; color: var(--navy); }
+    .total-row-val s { color: var(--muted); font-weight: 400; font-size: .85rem; margin-right: .4rem; }
+
+    /* ── BONUSES ── */
+    #bonuses {
+      background: var(--white);
+    }
+    .bonus-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .bonus-feature-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .bonus-feature-card:hover {
+      box-shadow: 0 8px 32px rgba(0,0,0,.07);
+      transform: translateY(-3px);
+    }
+    .bonus-tag {
+      display: inline-block;
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--purple);
+      background: rgba(111,0,255,.1);
+      padding: .3rem .8rem;
+      border-radius: 100px;
+      margin-bottom: 1.2rem;
+    }
+    .bonus-card-h {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: .75rem;
+      line-height: 1.35;
+    }
+    .bonus-card-p {
+      font-size: .88rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .bonus-val {
+      margin-top: 1.5rem;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--purple);
+    }
+    .bonus-val s { color: var(--muted); font-weight: 400; margin-right: .4rem; }
+
+    /* ── SCARCITY ── */
+    #scarcity {
+      background: var(--bg);
+      text-align: center;
+    }
+    .scarcity-box {
+      display: inline-flex; align-items: center; gap: 2rem;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem 3.5rem;
+      margin: 2.5rem 0;
+      box-shadow: 0 4px 24px rgba(0,0,0,.06);
+    }
+    .scarcity-num {
+      font-size: 5rem;
+      font-weight: 800;
+      color: var(--red);
+      line-height: 1;
+    }
+    .scarcity-meta strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: .2rem;
+    }
+    .scarcity-meta span {
+      font-size: .85rem;
+      color: var(--muted);
+    }
+    .scarcity-note {
+      font-size: .95rem;
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+    .scarcity-note strong { color: var(--text); }
+
+    /* ── CTA ── */
+    #cta {
+      background: var(--navy);
+      text-align: center;
+    }
+    #cta .section-h2 { color: #fff; }
+    #cta .section-lead { color: rgba(255,255,255,.55); }
+
+    .cta-pills {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem;
+      margin: 2.5rem 0 3rem;
+    }
+    .pill {
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      color: rgba(255,255,255,.6);
+      border: 1px solid rgba(255,255,255,.12);
+      padding: .45rem 1.1rem;
+      border-radius: 100px;
+    }
+
+    .cta-note {
+      margin-top: 1.5rem;
+      font-size: .82rem;
+      color: rgba(255,255,255,.35);
+      font-style: italic;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d0f1e;
+      padding: 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo {
+      font-size: .88rem;
+      font-weight: 700;
+      color: rgba(255,255,255,.7);
+    }
+    .footer-note {
+      font-size: .72rem;
+      color: rgba(255,255,255,.3);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      section { padding: 60px 1.25rem; }
+      .pricing-wrap { grid-template-columns: 1fr; }
+      .why-cards { grid-template-columns: 1fr; }
+      .bonus-cards { grid-template-columns: 1fr; }
+      .stat-grid { grid-template-columns: 1fr; }
+      .price-card { position: static; }
+      .hero-stats { flex-direction: column; gap: 2rem; }
+      .hstat { border-right: none; border-bottom: 1px solid rgba(255,255,255,.08); padding-bottom: 1.5rem; }
+      .hstat:last-child { border-bottom: none; }
+      nav { padding: 0 1.25rem; }
+      .nav-links { display: none; }
+      .scarcity-box { flex-direction: column; text-align: center; padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">AI Lead Response System</span>
+  <ul class="nav-links">
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#offer">Pricing</a></li>
+    <li><a href="#cta" class="nav-cta">Book a Call</a></li>
+  </ul>
+</nav>
+
+
+<!-- ───────── HERO ───────── -->
+<section id="hero">
+  <div class="container text-center">
+    <span class="hero-badge">For Personal Injury Law Firms</span>
+
+    <h1 class="hero-h1">
+      Stop Losing <span class="highlight">$30,000–$75,000</span><br>
+      Every Month to Cold Leads
+    </h1>
+
+    <p class="hero-sub">
+      We fix that with an AI system that responds to every lead in under
+      <strong>60 seconds</strong>, qualifies them, and books the consultation
+      automatically — <strong>24/7.</strong>
+    </p>
+
+    <div class="hero-btn-wrap">
+      <a href="#cta" class="btn btn-purple">Book a Discovery Call &rarr;</a>
+      <a href="#problem" class="btn btn-outline">See the Data</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hstat">
+        <span class="hstat-num">&lt;60s</span>
+        <span class="hstat-label">Response Time</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-num">24/7</span>
+        <span class="hstat-label">Always Active</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-num">3</span>
+        <span class="hstat-label">Spots / Month</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ───────── FEELING ───────── -->
+<section id="feeling">
+  <div class="container">
+    <p class="eyebrow reveal">Picture This</p>
+    <h2 class="section-h2 reveal">
+      Monday Morning.<br>4 Consultations. Already Booked.
+    </h2>
+    <p class="section-lead reveal">
+      From leads that came in Saturday night — while you were with your family.
+    </p>
+
+    <div class="feeling-box reveal">
+      <p class="feeling-quote">
+        "Imagine opening your calendar on a Monday morning and seeing
+        <span>4 consultations already booked</span> — from leads that came in
+        Saturday night while you were with your family."
+      </p>
+      <p class="feeling-detail">No one on your staff worked the weekend.</p>
+      <p class="feeling-detail">No lead went unanswered. No case slipped through the cracks.</p>
+      <p class="feeling-detail">That's what your firm looks like with this system running.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ───────── PROBLEM ───────── -->
+<section id="problem">
+  <div class="container">
+    <p class="eyebrow reveal">The Problem</p>
+    <h2 class="section-h2 reveal">Your Leads Are Timing Out</h2>
+    <p class="section-lead reveal">
+      Every time a lead fills out your form at 9pm, calls during lunch and gets
+      voicemail, or texts after hours — there's a very good chance they've called
+      your competitor by Saturday morning.
+    </p>
+
+    <div class="stat-grid">
+      <div class="stat-card reveal">
+        <div class="stat-big">40%</div>
+        <p class="stat-text">of law firms never respond to a lead form submission at all</p>
+        <p class="stat-src">Hennessey Digital, 2021</p>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-big">27%</div>
+        <p class="stat-text">of law firms still don't respond to online leads in 2024</p>
+        <p class="stat-src">Hennessey Digital, 2024</p>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-big">35%</div>
+        <p class="stat-text">of calls from prospective clients go completely unanswered</p>
+        <p class="stat-src">Clio</p>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-big">44%</div>
+        <p class="stat-text">of law firm business is lost due to poor call handling</p>
+        <p class="stat-src">WifiTalents</p>
+      </div>
+    </div>
+
+    <div class="alert-box reveal">
+      <p>
+        The average law firm takes over <strong>2 hours</strong> to respond to a
+        new lead. The window to capture that lead is under <strong>5 minutes.</strong>
+        <br><br>
+        That gap — between 5 minutes and 2 hours — is where your revenue is
+        disappearing. Every single day.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ───────── HOW IT WORKS ───────── -->
+<section id="how">
+  <div class="container">
+    <p class="eyebrow reveal">The Solution</p>
+    <h2 class="section-h2 reveal">Here's Exactly How It Works</h2>
+    <p class="section-lead reveal">
+      Every lead gets a response in under 60 seconds. Day or night.
+      Weekend or holiday.
+    </p>
+
+    <div class="steps-list">
+      <div class="step-card reveal">
+        <div class="step-icon">01</div>
+        <div class="step-content">
+          <p class="step-title">Lead comes in</p>
+          <p class="step-body">Web form, inbound call, or ad click — every entry point is covered.</p>
+        </div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-icon">02</div>
+        <div class="step-content">
+          <p class="step-title">AI responds in under 60 seconds</p>
+          <p class="step-body">Via live call or SMS depending on how they reached out. No hold music. No voicemail.</p>
+        </div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-icon">03</div>
+        <div class="step-content">
+          <p class="step-title">Structured qualification interview</p>
+          <p class="step-body">Case type, incident date, injury status, liability, insurance coverage — every question that matters.</p>
+        </div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-icon">04</div>
+        <div class="step-content">
+          <p class="step-title">Qualified leads get booked</p>
+          <p class="step-body">Directly into your attorney's calendar, automatically. No back-and-forth. No phone tag.</p>
+        </div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-icon">05</div>
+        <div class="step-content">
+          <p class="step-title">Unqualified leads get filtered</p>
+          <p class="step-body">Logged and removed from the pipeline — no wasted time, no wasted consultations.</p>
+        </div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-icon">06</div>
+        <div class="step-content">
+          <p class="step-title">System runs 24/7</p>
+          <p class="step-body">Nights, weekends, holidays — no exceptions. Every lead handled, every time.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="solution-footer reveal">
+      Your attorneys walk into every consultation already knowing the lead is qualified.
+      Your weekends are yours. And the money you're spending on marketing is finally
+      doing its full job.
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ───────── WHY ME ───────── -->
+<section id="why">
+  <div class="container--wide text-center">
+    <p class="eyebrow reveal" style="color:rgba(111,0,255,.7);">Why This Works</p>
+    <h2 class="section-h2 reveal">Built by a Lawyer.<br>For PI Lawyers.</h2>
+    <p class="section-lead center reveal">
+      I don't just understand the technology — I understand what makes a PI
+      lead worth pursuing, what questions matter in a qualification interview,
+      and what an intake process looks like from the inside.
+    </p>
+
+    <div class="why-cards">
+      <div class="why-card reveal">
+        <div class="why-icon">⚖️</div>
+        <p class="why-card-title">Legal + Technical Expertise</p>
+        <p class="why-card-body">I'm a lawyer who builds AI systems. I understand the intake process from the inside — not just the technology.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🎯</div>
+        <p class="why-card-title">Thinks Like an Intake Attorney</p>
+        <p class="why-card-body">Most AI vendors build generic chatbots. This qualification system is built to think like an intake attorney.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🛠️</div>
+        <p class="why-card-title">100% Custom to Your Firm</p>
+        <p class="why-card-body">Built to your firm's specific case criteria, intake flow, and booking system. No off-the-shelf software.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ───────── OFFER ───────── -->
+<section id="offer">
+  <div class="container--wide">
+    <p class="eyebrow reveal">What You Get</p>
+    <h2 class="section-h2 reveal">Everything Your Firm Needs<br>to Stop Losing Leads</h2>
+
+    <div class="pricing-wrap">
+      <div>
+        <p style="font-size:.8rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:1.2rem;">Core System Includes</p>
+        <ul class="features-list">
+          <li class="reveal"><span class="check">✓</span> Instant response to every inbound lead in under 60 seconds</li>
+          <li class="reveal"><span class="check">✓</span> AI handles live inbound calls AND outbound callbacks for web form submissions</li>
+          <li class="reveal"><span class="check">✓</span> Structured qualification: case type, incident date, injury status, liability, insurance</li>
+          <li class="reveal"><span class="check">✓</span> Qualified leads auto-booked into your attorney's calendar</li>
+          <li class="reveal"><span class="check">✓</span> Unqualified leads logged and filtered — no wasted consultation time</li>
+          <li class="reveal"><span class="check">✓</span> Active 24/7 — nights, weekends, holidays, no exceptions</li>
+          <li class="reveal"><span class="check">✓</span> Custom-built to your firm's specific case criteria and intake flow</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="price-card reveal">
+          <p class="price-tag-label">Core System</p>
+          <p class="price-amount">$3,500</p>
+          <p class="price-recur">one-time setup + $1,000/month</p>
+
+          <div class="price-hr"></div>
+
+          <p style="font-size:.7rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:.5rem;">Included Free</p>
+
+          <div class="bonus-row">
+            <span class="bonus-name">Lead Re-engagement Sequence</span>
+            <span class="bonus-free">FREE</span>
+          </div>
+          <div class="bonus-row">
+            <span class="bonus-name">Weekly Lead Summary Report</span>
+            <span class="bonus-free">FREE</span>
+          </div>
+
+          <div class="total-row">
+            <span class="total-row-label">Total Value</span>
+            <span class="total-row-val"><s>$4,400</s> $3,500</span>
+          </div>
+
+          <a href="#cta" class="btn btn-purple" style="display:block; text-align:center; width:100%;">
+            Claim Your Spot &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ───────── BONUSES ───────── -->
+<section id="bonuses">
+  <div class="container">
+    <p class="eyebrow reveal">Free Bonuses</p>
+    <h2 class="section-h2 reveal">Two Extra Layers of Revenue<br>You'd Otherwise Leave Behind</h2>
+
+    <div class="bonus-cards">
+      <div class="bonus-feature-card reveal">
+        <span class="bonus-tag">Bonus #1</span>
+        <h3 class="bonus-card-h">Automated Lead Re-engagement Sequence</h3>
+        <p class="bonus-card-p">
+          Not every qualified lead books on the first contact. If a lead says
+          "I'll think about it" or goes quiet, the system follows up automatically
+          over 3–5 days via text to bring them back. Most firms let these leads
+          die permanently. This recovers a second layer of revenue that would
+          otherwise be gone.
+        </p>
+        <p class="bonus-val"><s>$600 value</s> FREE</p>
+      </div>
+
+      <div class="bonus-feature-card reveal">
+        <span class="bonus-tag">Bonus #2</span>
+        <h3 class="bonus-card-h">Weekly Lead Summary Report</h3>
+        <p class="bonus-card-p">
+          Every Monday morning, your attorney receives a clean automated report —
+          how many leads came in, how many qualified, how many got booked. No
+          dashboards to log into. No data to chase. Just the number that matters:
+          how many consultations your firm has lined up this week.
+        </p>
+        <p class="bonus-val"><s>$300 value</s> FREE</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ───────── SCARCITY ───────── -->
+<section id="scarcity">
+  <div class="container text-center">
+    <p class="eyebrow reveal">Availability</p>
+    <h2 class="section-h2 reveal">Only 3 Firms Per Month</h2>
+
+    <div class="scarcity-box reveal">
+      <div class="scarcity-num">3</div>
+      <div class="scarcity-meta">
+        <strong>New Firms / Month</strong>
+        <span>Custom builds require full attention</span>
+      </div>
+    </div>
+
+    <p class="scarcity-note reveal">
+      Every system is custom-built to your firm's case criteria, intake flow, and
+      calendar system. That takes time to do properly. We only take on 3 new firms
+      per month.<br><br>
+      <strong>If those spots are filled, the next available onboarding is 4 weeks out</strong>
+      — which means another month of leads going cold while you wait.
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ───────── CTA ───────── -->
+<section id="cta">
+  <div class="container text-center">
+    <p class="eyebrow reveal" style="color:rgba(111,0,255,.7);">Ready?</p>
+    <h2 class="section-h2 reveal">
+      You're Already Paying to Get Leads.<br>
+      Don't Let Them Go to Waste.
+    </h2>
+    <p class="section-lead center reveal">
+      Respond in under 60 seconds. Qualify automatically. Book directly. Run 24/7.
+    </p>
+
+    <div class="cta-pills reveal">
+      <span class="pill">Built by a Lawyer</span>
+      <span class="pill">Custom to Your Firm</span>
+      <span class="pill">Not a Chatbot</span>
+      <span class="pill">Not a Template</span>
+    </div>
+
+    <div class="reveal">
+      <a href="mailto:hello@example.com" class="btn btn-purple" style="font-size:.92rem; padding:1.1rem 2.8rem;">
+        Let's Get On a Call &rarr;
+      </a>
+    </div>
+
+    <p class="cta-note reveal">
+      Ready to see exactly how it would work for your firm?
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">AI Lead Response System</span>
+  <span class="footer-note">Built by a lawyer, for PI lawyers. &copy; 2026</span>
+</footer>
+
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  // stagger siblings
+  ['.stat-grid', '.steps-list', '.why-cards', '.features-list', '.bonus-cards', '.cta-pills'].forEach(sel => {
+    document.querySelectorAll(sel).forEach(parent => {
+      [...parent.children].forEach((child, i) => {
+        child.style.transitionDelay = `${i * 0.08}s`;
+        if (!child.classList.contains('reveal')) {
+          child.classList.add('reveal');
+        }
+        observer.observe(child);
+      });
+    });
+  });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
